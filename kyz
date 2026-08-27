@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Айгерим — Приглашение на Кыз-Узатуу</title>
+
+<!-- Предпросмотр ссылки в WhatsApp, Telegram и соцсетях -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кыз-Узатууга чакыруу — Айгерим">
+<meta property="og:description" content="12-сентябрь 2026-жыл. Сиздерди кубанычыбызды бөлүшүүгө чакырабыз!">
+<meta property="og:image" content="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800">
+
+<!-- Принудительное открытие в браузере -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-main: #FFF9F9;
+    --card-bg: #FFFFFF;
+    --rose-soft: #E8C5C8;
+    --rose-deep: #A04A58;
+    --text-dark: #2B2120;
+    --text-muted: #5C4C4B;
+    --gold-accent: #D4AF37;
+    --border-color: #E2C2C6;
+    
+    --font-script: 'Great Vibes', cursive;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #EDE0E2;
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-main);
+    box-shadow: 0 15px 35px rgba(160, 74, 88, 0.18);
+    min-height: 100vh;
+  }
+
+  .content { position: relative; z-index: 2; }
+
+  /* ======= ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ======= */
+  .lng-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  .content .ky { display: none; }
+  #lng-ky:checked ~ .content .ru { display: none; }
+  #lng-ky:checked ~ .content .ky { display: block; }
+  #lng-ky:checked ~ .content span.ky { display: inline; }
+  #lng-ky:checked ~ .content .b.ky { display: block; }
+
+  .lang {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    padding: 15px 0 0;
+  }
+  .lang-switcher {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--border-color);
+    border-radius: 30px;
+    padding: 4px;
+    display: flex;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .lang label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+  #lng-ru:checked ~ .content .lang label[for="lng-ru"],
+  #lng-ky:checked ~ .content .lang label[for="lng-ky"] {
+    background: var(--rose-deep);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  /* ======= АНИМАЦИЯ ПАДАЮЩИХ ЛЕПЕСТКОВ ======= */
+  .petals-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* ======= ШАПКА / HERO ======= */
+  .hero {
+    padding: 35px 20px 30px;
+    text-align: center;
+  }
+  .monogram {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 2px solid var(--rose-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--rose-deep);
+    background: #FFF;
+    box-shadow: 0 5px 15px rgba(160, 74, 88, 0.25);
+  }
+
+  .eyebrow {
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: rgba(232, 197, 200, 0.35);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid var(--rose-soft);
+  }
+
+  .names {
+    font-family: var(--font-title);
+    font-size: clamp(38px, 9vw, 50px);
+    line-height: 1.2;
+    color: var(--text-dark);
+    font-weight: 700;
+  }
+
+  .date-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    border-top: 2px solid var(--rose-deep);
+    border-bottom: 2px solid var(--rose-deep);
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    font-weight: 700;
+  }
+
+  /* ======= СЕКЦИИ ======= */
+  section { padding: 35px 25px; text-align: center; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 10px 0;
+  }
+  .divider-line { height: 2px; width: 60px; background: var(--rose-soft); }
+  .divider-heart { color: var(--rose-deep); font-size: 14px; }
+
+  .h2 {
+    font-family: var(--font-title);
+    font-size: 26px;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  .lead {
+    font-size: 15.5px;
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .lead p {
+    margin-bottom: 12px;
+  }
+
+  /* ======= ТАЙМЕР ======= */
+  .cd { display: none; justify-content: center; gap: 12px; margin-top: 25px; }
+  .cd.on { display: flex; }
+  .cd-item {
+    flex: 1;
+    max-width: 80px;
+    padding: 12px 5px;
+    background: #FFFFFF;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(160, 74, 88, 0.1);
+  }
+  .cd-item b {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 24px;
+    color: var(--rose-deep);
+    font-weight: 700;
+  }
+  .cd-item span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* ======= ДЕТАЛИ / КАРТОЧКА ======= */
+  .card-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 25px 20px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    margin-top: 15px;
+    margin-bottom: 20px;
+  }
+
+  .info-list { list-style: none; }
+  .info-item {
+    padding: 15px 0;
+    border-bottom: 1px dashed var(--border-color);
+  }
+  .info-item:last-child { border-bottom: none; }
+  
+  .info-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .info-value {
+    font-size: 16.5px;
+    color: var(--text-dark);
+    font-weight: 600;
+  }
+  .info-value small {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ======= КНОПКИ ======= */
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+  }
+  .btn.primary {
+    background: var(--rose-deep);
+    color: #FFFFFF;
+    border: 2px solid var(--rose-deep);
+    box-shadow: 0 4px 15px rgba(160, 74, 88, 0.35);
+  }
+  .btn.primary:hover {
+    background: #873B47;
+    border-color: #873B47;
+  }
+
+  footer {
+    padding: 30px 25px 50px;
+    text-align: center;
+  }
+  .footer-sig {
+    font-family: var(--font-script);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--rose-deep);
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .petal {
+    position: absolute;
+    background: #E8C5C8;
+    border-radius: 150% 0 150% 0;
+    animation: float linear infinite;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <input type="radio" name="lng" id="lng-ru" class="lng-input" checked aria-label="Русский">
+  <input type="radio" name="lng" id="lng-ky" class="lng-input" aria-label="Кыргызча">
+
+  <div class="petals-container" id="petals"></div>
+
+  <div class="content">
+
+    <!-- ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ -->
+    <div class="lang">
+      <div class="lang-switcher">
+        <label for="lng-ru">Рус</label>
+        <label for="lng-ky">Кыр</label>
+      </div>
+    </div>
+
+    <!-- ШАПКА -->
+    <header class="hero">
+      <div class="monogram">А</div>
+      <p class="eyebrow">
+        <span class="ru">Приглашение на Кыз-Узатуу</span>
+        <span class="ky">Кыз-Узатууга чакыруу</span>
+      </p>
+      <h1 class="names">Айгерим</h1>
+      <div class="date-badge">
+        <span class="ru">12 сентября 2026</span>
+        <span class="ky">12-сентябрь 2026</span>
+      </div>
+    </header>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-heart">♥</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ПРИВЕТСТВИЕ -->
+    <section>
+      <h2 class="h2">
+        <span class="ru">Дорогие и любимые!</span>
+        <span class="ky">Кымбаттуу жана сүйүктүү коноктор!</span>
+      </h2>
+      <div class="lead">
+        <div class="ru">
+          <p><strong>Дорогие родные и друзья!</strong></p>
+          <p>С огромной радостью приглашаем вас разделить с нашей семьёй особенный и очень трогательный день — кыз узатуу нашей любимой дочери Айгерим.</p>
+          <p>Этот день наполнен светлыми эмоциями, искренними улыбками и теплом семейного очага. Для нас будет большой честью видеть вас рядом, чтобы вместе проводить нашу дочь в новую счастливую главу её жизни.</p>
+          <p>Ваше присутствие станет для нашей семьи самым дорогим подарком.</p>
+        </div>
+        <div class="ky">
+          <p><strong>Урматтуу туугандар жана достор!</strong></p>
+          <p>Сиздерди кызыбыз Айгеримдин кыз узатуу тоюна чын жүрөктөн чакырабыз.</p>
+          <p>Бул күн биздин үй-бүлө үчүн өзгөчө мааниге ээ. Кубанычыбызды бөлүшүп, ак баталарыңызды берип, ушул бактылуу көз ирмемди биз менен бирге өткөрсөңүздөр, абдан кубанычта болобуз.</p>
+          <p>Кадырлуу коногубуз болуп келишиңиздерди чыдамсыздык менен күтөбүз.</p>
+        </div>
+      </div>
+
+      <!-- ТАЙМЕР -->
+      <div class="cd" id="cd">
+        <div class="cd-item"><b id="cd-d">0</b><span class="ru b">дней</span><span class="ky b">күн</span></div>
+        <div class="cd-item"><b id="cd-h">0</b><span class="ru b">часов</span><span class="ky b">саат</span></div>
+        <div class="cd-item"><b id="cd-m">0</b><span class="ru b">минут</span><span class="ky b">мүнөт</span></div>
+        <div class="cd-item"><b id="cd-s">0</b><span class="ru b">секунд</span><span class="ky b">секунд</span></div>
+      </div>
+    </section>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-heart">♥</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ДЕТАЛИ -->
+    <section>
+      <h2 class="h2">
+        <span class="ru">Детали торжества</span>
+        <span class="ky">Майрамдын деталдары</span>
+      </h2>
+
+      <div class="card-box">
+        <ul class="info-list">
+          <li class="info-item">
+            <div class="info-label">
+              <span class="ru">Дата и время</span>
+              <span class="ky">Күнү жана убактысы</span>
+            </div>
+            <div class="info-value">
+              <span class="ru">12 сентября 2026 года в 12:00</span>
+              <span class="ky">12-сентябрь, 2026-жыл саат 12:00дө</span>
+              <small><span class="ru">Суббота</span><span class="ky">Ишемби</span></small>
+            </div>
+          </li>
+
+          <li class="info-item">
+            <div class="info-label">
+              <span class="ru">Место проведения</span>
+              <span class="ky">Өткөрүлүүчү жери</span>
+            </div>
+            <div class="info-value">
+              <span class="ru">Дома</span>
+              <span class="ky">Үйдө</span>
+              <small>г. Балыкчы, ул. Зуура Казакбаева, 84</small>
+            </div>
+          </li>
+
+          <li class="info-item">
+            <div class="info-label">
+              <span class="ru">Хозяева торжества</span>
+              <span class="ky">Той ээлери</span>
+            </div>
+            <div class="info-value">Алтынбек & Марина</div>
+          </li>
+        </ul>
+      </div>
+
+      <a class="btn primary ru" target="_blank" rel="noopener" href="https://2gis.kg/balykchy/geo/70030076137006669?m=76.16554%2C42.459874%2F16">Открыть 2GIS локацию</a>
+      <a class="btn primary ky" target="_blank" rel="noopener" href="https://2gis.kg/balykchy/geo/70030076137006669?m=76.16554%2C42.459874%2F16">2GIS картасын ачуу</a>
+    </section>
+
+    <!-- ПОДТВЕРЖДЕНИЕ -->
+    <section>
+      <h2 class="h2">
+        <span class="ru">Ждем вас!</span>
+        <span class="ky">Сиздерди күтөбүз!</span>
+      </h2>
+      <p class="lead">
+        <span class="ru">Пожалуйста, подтвердите свое присутствие, чтобы мы знали, что вы будете с нами в этот уютный и радостный день.</span>
+        <span class="ky">Ушул кубанычтуу күнү биз менен бирге боло аларыңызды алдын ала кабарлап коюуңузду суранабыз.</span>
+      </p>
+    </section>
+
+    <footer>
+      <div class="footer-sig">Айгерим</div>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+// Таймер обратного отсчета
+(function(){
+  var TARGET = new Date(Date.UTC(2026, 8, 12, 6, 0, 0)).getTime();
+  
+  var box = document.getElementById("cd");
+  var d = document.getElementById("cd-d"), h = document.getElementById("cd-h"),
+      m = document.getElementById("cd-m"), s = document.getElementById("cd-s");
+      
+  if (!box || !d || !h || !m || !s) return;
+  
+  function set(el, n){
+    n = "" + n;
+    if (el.firstChild) el.firstChild.nodeValue = n;
+    else el.appendChild(document.createTextNode(n));
+  }
+  
+  function upd(){
+    var now = new Date().getTime();
+    var left = TARGET - now;
+    if (left < 0 || isNaN(left)) left = 0;
+    
+    var t = Math.floor(left / 1000);
+    set(d, Math.floor(t / 86400));
+    set(h, Math.floor((t % 86400) / 3600));
+    set(m, Math.floor((t % 3600) / 60));
+    set(s, t % 60);
+  }
+  
+  upd();
+  box.className = "cd on";
+  setInterval(upd, 1000);
+})();
+
+// Анимация падающих лепестков
+(function(){
+  const container = document.getElementById('petals');
+  if(!container) return;
+  
+  function createPetal() {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    
+    const size = Math.random() * 10 + 8;
+    petal.style.width = size + 'px';
+    petal.style.height = (size * 1.4) + 'px';
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+    petal.style.opacity = Math.random() * 0.6 + 0.3;
+    
+    container.appendChild(petal);
+    
+    setTimeout(() => {
+      petal.remove();
+    }, 11000);
+  }
+  
+  setInterval(createPetal, 600);
+})();
+</script>
+</body>
+</html>
